@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI SDLC Generator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            text-align: center;
+            margin: 0;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 70%;
+            margin: auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #6a11cb;
+            font-size: 32px;
+        }
+
+        h3 {
+            color: #444;
+        }
+
+        input {
+            width: 80%;
+            padding: 14px;
+            margin: 15px 0;
+            border: 2px solid #8e44ad;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #2575fc;
+            box-shadow: 0 0 8px rgba(37,117,252,0.3);
+        }
+
+        button {
+            padding: 13px 25px;
+            background: linear-gradient(135deg, #8e44ad, #2575fc);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #2575fc, #8e44ad);
+        }
+
+        #result {
+            margin-top: 25px;
+            text-align: left;
+            background: #f8f5ff;
+            padding: 20px;
+            border: 2px solid #d6c7ff;
+            border-radius: 15px;
+        }
+
+        #result h2 {
+            color: #6a11cb;
+            text-align: center;
+        }
+
+        .phase {
+            background: white;
+            margin: 12px 0;
+            padding: 15px;
+            border-left: 5px solid #8e44ad;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+        }
+
+        .icon {
+            font-size: 25px;
+            margin-right: 10px;
+        }
+
+        .phase b {
+            color: #6a11cb;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🤖 AI SDLC Generator</h1>
+
+    <h3>💡 Enter Your Project Topic</h3>
+
+    <input type="text" id="topic"
+           placeholder="Example: Hospital Management">
+
+    <br>
+
+    <button onclick="generate()">✨ Generate SDLC</button>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+function generate() {
+
+    var topic = document.getElementById("topic").value;
+
+    if (topic == "") {
+        document.getElementById("result").innerHTML =
+        "<h2>⚠️ Please Enter a Topic</h2>";
+        return;
+    }
+
+    document.getElementById("result").innerHTML =
+
+    "<h2>🚀 SDLC for " + topic + "</h2>" +
+
+    "<div class='phase'>" +
+    "<span class='icon'>📋</span>" +
+    "<b>1. Planning</b>" +
+    "<p>Plan the " + topic + " project, budget, and timeline.</p>" +
+    "</div>" +
+
+    "<div class='phase'>" +
+    "<span class='icon'>🔍</span>" +
+    "<b>2. Requirement Analysis</b>" +
+    "<p>Collect user requirements for the " + topic + " system.</p>" +
+    "</div>" +
+
+    "<div class='phase'>" +
+    "<span class='icon'>🎨</span>" +
+    "<b>3. Design</b>" +
+    "<p>Design the user interface, database, and system architecture.</p>" +
+    "</div>" +
+
+    "<div class='phase'>" +
+    "<span class='icon'>💻</span>" +
+    "<b>4. Development</b>" +
+    "<p>Develop the " + topic + " application using programming and AI tools.</p>" +
+    "</div>" +
+
+    "<div class='phase'>" +
+    "<span class='icon'>🧪</span>" +
+    "<b>5. Testing</b>" +
+    "<p>Test the " + topic + " system and fix bugs.</p>" +
+    "</div>" +
+
+    "<div class='phase'>" +
+    "<span class='icon'>🚀</span>" +
+    "<b>6. Deployment</b>" +
+    "<p>Deploy the " + topic + " system for users.</p>" +
+    "</div>" +
+
+    "<div class='phase'>" +
+    "<span class='icon'>🔧</span>" +
+    "<b>7. Maintenance</b>" +
+    "<p>Update and maintain the " + topic + " system regularly.</p>" +
+    "</div>";
+}
+</script>
+
+</body>
+</html>
+
