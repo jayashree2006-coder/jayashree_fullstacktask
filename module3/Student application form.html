@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Application Form</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+        }
+
+        .container {
+            width: 75%;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1769aa;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            background: #1769aa;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 25px;
+            margin-bottom: 20px;
+        }
+
+        .row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-group {
+            flex: 1;
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 7px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #bbb;
+            border-radius: 7px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #1769aa;
+            box-shadow: 0 0 5px rgba(23,105,170,0.3);
+        }
+
+        .gender {
+            display: flex;
+            gap: 20px;
+            padding-top: 10px;
+        }
+
+        .gender label {
+            font-weight: normal;
+        }
+
+        .gender input {
+            width: auto;
+            margin-right: 5px;
+        }
+
+        .declaration {
+            margin-top: 20px;
+            padding: 15px;
+            background: #eef8ff;
+            border-radius: 8px;
+        }
+
+        .declaration input {
+            width: auto;
+            margin-right: 8px;
+        }
+
+        .declaration label {
+            display: inline;
+            font-weight: normal;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #1769aa, #00a8e8);
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            transform: scale(1.01);
+            opacity: 0.9;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .success {
+            color: green;
+        }
+
+        .error {
+            color: red;
+        }
+
+        @media (max-width: 700px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .container {
+                width: 100%;
+                padding: 20px;
+            }
+
+            .row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .gender {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎓 Student Application Form</h1>
+
+    <p class="subtitle">
+        College Admission Application
+    </p>
+
+
+    <form id="studentForm">
+
+        <!-- Personal Information -->
+
+        <h3 class="section-title">
+            👤 Personal Information
+        </h3>
+
+        <div class="row">
+
+            <div class="form-group">
+
+                <label>First Name</label>
+
+                <input
+                    type="text"
+                    id="firstName"
+                    placeholder="Enter first name"
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Last Name</label>
+
+                <input
+                    type="text"
+                    id="lastName"
+                    placeholder="Enter last name"
+                >
+
+            </div>
+
+        </div>
+
+
+        <div class="row">
+
+            <div class="form-group">
+
+                <label>Email</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter email address"
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Phone Number</label>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="Enter 10-digit phone number"
+                >
+
+            </div>
+
+        </div>
+
+
+        <div class="row">
+
+            <div class="form-group">
+
+                <label>Date of Birth</label>
+
+                <input
+                    type="date"
+                    id="dob"
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Gender</label>
+
+                <div class="gender">
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="gender"
+                            value="Male"
+                        >
+                        Male
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="gender"
+                            value="Female"
+                        >
+                        Female
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="gender"
+                            value="Other"
+                        >
+                        Other
+                    </label>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Academic Information -->
+
+        <h3 class="section-title">
+            📚 Academic Information
+        </h3>
+
+        <div class="row">
+
+            <div class="form-group">
+
+                <label>Course</label>
+
+                <select id="course">
+
+                    <option value="">
+                        -- Select Course --
+                    </option>
+
+                    <option>
+                        B.Sc Computer Science
+                    </option>
+
+                    <option>
+                        B.E Computer Science
+                    </option>
+
+                    <option>
+                        B.Tech Information Technology
+                    </option>
+
+                    <option>
+                        B.Sc Artificial Intelligence
+                    </option>
+
+                    <option>
+                        B.Sc Data Science
+                    </option>
+
+                    <option>
+                        BCA
+                    </option>
+
+                    <option>
+                        MCA
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Previous Qualification</label>
+
+                <select id="qualification">
+
+                    <option value="">
+                        -- Select Qualification --
+                    </option>
+
+                    <option>
+                        12th / HSC
+                    </option>
+
+                    <option>
+                        Diploma
+                    </option>
+
+                    <option>
+                        Undergraduate
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <div class="row">
+
+            <div class="form-group">
+
+                <label>Percentage / CGPA</label>
+
+                <input
+                    type="text"
+                    id="marks"
+                    placeholder="Enter percentage or CGPA"
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Passing Year</label>
+
+                <select id="year">
+
+                    <option value="">
+                        -- Select Year --
+                    </option>
+
+                    <option>2024</option>
+                    <option>2025</option>
+                    <option>2026</option>
+                    <option>2027</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- Parent Information -->
+
+        <h3 class="section-title">
+            👨‍👩‍👧 Parent / Guardian Information
+        </h3>
+
+        <div class="row">
+
+            <div class="form-group">
+
+                <label>Parent / Guardian Name</label>
+
+                <input
+                    type="text"
+                    id="parentName"
+                    placeholder="Enter parent name"
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Parent / Guardian Phone</label>
+
+                <input
+                    type="tel"
+                    id="parentPhone"
+                    placeholder="Enter 10-digit phone number"
+                >
+
+            </div>
+
+        </div>
+
+
+        <!-- Address -->
+
+        <h3 class="section-title">
+            🏠 Address Information
+        </h3>
+
+        <div class="form-group">
+
+            <label>Address</label>
+
+            <textarea
+                id="address"
+                rows="4"
+                placeholder="Enter your complete address"
+            ></textarea>
+
+        </div>
+
+
+        <div class="row">
+
+            <div class="form-group">
+
+                <label>City</label>
+
+                <input
+                    type="text"
+                    id="city"
+                    placeholder="Enter city"
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label>State</label>
+
+                <input
+                    type="text"
+                    id="state"
+                    placeholder="Enter state"
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label>PIN Code</label>
+
+                <input
+                    type="text"
+                    id="pincode"
+                    placeholder="Enter PIN code"
+                >
+
+            </div>
+
+        </div>
+
+
+        <!-- Declaration -->
+
+        <div class="declaration">
+
+            <input
+                type="checkbox"
+                id="declaration"
+            >
+
+            <label for="declaration">
+                I declare that the information provided above
+                is true and correct.
+            </label>
+
+        </div>
+
+
+        <button type="submit">
+            📝 Submit Application
+        </button>
+
+
+        <div id="message"></div>
+
+    </form>
+
+</div>
+
+
+<script>
+
+    document
+        .getElementById("studentForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            // Get values
+
+            let firstName =
+                document.getElementById("firstName")
+                .value.trim();
+
+            let lastName =
+                document.getElementById("lastName")
+                .value.trim();
+
+            let email =
+                document.getElementById("email")
+                .value.trim();
+
+            let phone =
+                document.getElementById("phone")
+                .value.trim();
+
+            let dob =
+                document.getElementById("dob")
+                .value;
+
+            let course =
+                document.getElementById("course")
+                .value;
+
+            let qualification =
+                document.getElementById("qualification")
+                .value;
+
+            let marks =
+                document.getElementById("marks")
+                .value.trim();
+
+            let year =
+                document.getElementById("year")
+                .value;
+
+            let parentName =
+                document.getElementById("parentName")
+                .value.trim();
+
+            let parentPhone =
+                document.getElementById("parentPhone")
+                .value.trim();
+
+            let address =
+                document.getElementById("address")
+                .value.trim();
+
+            let city =
+                document.getElementById("city")
+                .value.trim();
+
+            let state =
+                document.getElementById("state")
+                .value.trim();
+
+            let pincode =
+                document.getElementById("pincode")
+                .value.trim();
+
+            let gender =
+                document.querySelector(
+                    'input[name="gender"]:checked'
+                );
+
+            let declaration =
+                document.getElementById("declaration")
+                .checked;
+
+            let message =
+                document.getElementById("message");
+
+
+            // Empty field validation
+
+            if (
+                firstName === "" ||
+                lastName === "" ||
+                email === "" ||
+                phone === "" ||
+                dob === "" ||
+                !gender ||
+                course === "" ||
+                qualification === "" ||
+                marks === "" ||
+                year === "" ||
+                parentName === "" ||
+                parentPhone === "" ||
+                address === "" ||
+                city === "" ||
+                state === "" ||
+                pincode === ""
+            ) {
+
+                message.textContent =
+                    "⚠️ Please fill in all the required fields.";
+
+                message.className = "error";
+
+                return;
+            }
+
+
+            // Phone validation
+
+            if (
+                phone.length !== 10 ||
+                isNaN(phone)
+            ) {
+
+                message.textContent =
+                    "⚠️ Please enter a valid 10-digit student phone number.";
+
+                message.className = "error";
+
+                return;
+            }
+
+
+            // Parent phone validation
+
+            if (
+                parentPhone.length !== 10 ||
+                isNaN(parentPhone)
+            ) {
+
+                message.textContent =
+                    "⚠️ Please enter a valid 10-digit parent phone number.";
+
+                message.className = "error";
+
+                return;
+            }
+
+
+            // PIN code validation
+
+            if (
+                pincode.length !== 6 ||
+                isNaN(pincode)
+            ) {
+
+                message.textContent =
+                    "⚠️ Please enter a valid 6-digit PIN code.";
+
+                message.className = "error";
+
+                return;
+            }
+
+
+            // Declaration validation
+
+            if (!declaration) {
+
+                message.textContent =
+                    "⚠️ Please accept the declaration.";
+
+                message.className = "error";
+
+                return;
+            }
+
+
+            // Success
+
+            message.textContent =
+                "✅ Application submitted successfully! " +
+                "Welcome, " + firstName + " " + lastName + "!";
+
+            message.className = "success";
+
+
+            // Reset form
+
+            document
+                .getElementById("studentForm")
+                .reset();
+
+        });
+
+</script>
+
+</body>
+
+</html>

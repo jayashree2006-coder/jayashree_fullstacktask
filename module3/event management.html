@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Event Management System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #333;
+        }
+
+        /* Header */
+
+        header {
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            color: white;
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 28px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* Hero */
+
+        .hero {
+            text-align: center;
+            padding: 70px 20px;
+            background: white;
+        }
+
+        .hero h2 {
+            font-size: 40px;
+            color: #4b2aad;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #666;
+        }
+
+        /* Search */
+
+        .search-box {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .search-box input,
+        .search-box select {
+            padding: 13px;
+            margin: 5px;
+            width: 250px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        /* Events */
+
+        .events {
+            width: 85%;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            padding-bottom: 50px;
+        }
+
+        .event-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .event-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .event-image {
+            height: 160px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 60px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .event-content {
+            padding: 20px;
+        }
+
+        .event-content h3 {
+            color: #542db0;
+            margin-bottom: 10px;
+        }
+
+        .event-content p {
+            margin: 8px 0;
+            color: #666;
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 8px;
+            background: #542db0;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .register-btn:hover {
+            background: #2575fc;
+        }
+
+        /* Registration Form */
+
+        .registration {
+            width: 60%;
+            margin: 30px auto 60px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .registration h2 {
+            text-align: center;
+            color: #542db0;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            opacity: 0.9;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .success {
+            color: green;
+        }
+
+        .error {
+            color: red;
+        }
+
+        /* Footer */
+
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 900px) {
+            .events {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .registration {
+                width: 80%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 8px;
+            }
+
+            .events {
+                grid-template-columns: 1fr;
+            }
+
+            .registration {
+                width: 90%;
+            }
+
+            .hero h2 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <header>
+        <h1>🎉 EventHub</h1>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#events">Events</a>
+            <a href="#register">Register</a>
+        </nav>
+    </header>
+
+
+    <!-- Hero Section -->
+
+    <section class="hero" id="home">
+
+        <h2>Discover Amazing Events 🎊</h2>
+
+        <p>
+            Find, explore and register for exciting events.
+        </p>
+
+    </section>
+
+
+    <!-- Search and Filter -->
+
+    <section class="search-box">
+
+        <input
+            type="text"
+            id="search"
+            placeholder="🔍 Search events..."
+            onkeyup="filterEvents()"
+        >
+
+        <select id="category" onchange="filterEvents()">
+
+            <option value="all">All Categories</option>
+
+            <option value="Technology">
+                Technology
+            </option>
+
+            <option value="Music">
+                Music
+            </option>
+
+            <option value="Sports">
+                Sports
+            </option>
+
+            <option value="Workshop">
+                Workshop
+            </option>
+
+        </select>
+
+    </section>
+
+
+    <!-- Events -->
+
+    <section class="events" id="events">
+
+        <div class="event-card"
+             data-name="AI Technology Conference"
+             data-category="Technology">
+
+            <div class="event-image">
+                🤖
+            </div>
+
+            <div class="event-content">
+
+                <h3>AI Technology Conference</h3>
+
+                <p>📅 15 October 2026</p>
+
+                <p>📍 Chennai</p>
+
+                <p>👥 200 Participants</p>
+
+                <button class="register-btn"
+                        onclick="selectEvent('AI Technology Conference')">
+                    Register
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="event-card"
+             data-name="College Music Festival"
+             data-category="Music">
+
+            <div class="event-image">
+                🎵
+            </div>
+
+            <div class="event-content">
+
+                <h3>College Music Festival</h3>
+
+                <p>📅 20 October 2026</p>
+
+                <p>📍 Coimbatore</p>
+
+                <p>👥 500 Participants</p>
+
+                <button class="register-btn"
+                        onclick="selectEvent('College Music Festival')">
+                    Register
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="event-card"
+             data-name="Inter College Sports Meet"
+             data-category="Sports">
+
+            <div class="event-image">
+                🏆
+            </div>
+
+            <div class="event-content">
+
+                <h3>Inter College Sports Meet</h3>
+
+                <p>📅 25 October 2026</p>
+
+                <p>📍 Madurai</p>
+
+                <p>👥 300 Participants</p>
+
+                <button class="register-btn"
+                        onclick="selectEvent('Inter College Sports Meet')">
+                    Register
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="event-card"
+             data-name="Web Development Workshop"
+             data-category="Workshop">
+
+            <div class="event-image">
+                💻
+            </div>
+
+            <div class="event-content">
+
+                <h3>Web Development Workshop</h3>
+
+                <p>📅 30 October 2026</p>
+
+                <p>📍 Bengaluru</p>
+
+                <p>👥 100 Participants</p>
+
+                <button class="register-btn"
+                        onclick="selectEvent('Web Development Workshop')">
+                    Register
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="event-card"
+             data-name="Coding Hackathon"
+             data-category="Technology">
+
+            <div class="event-image">
+                👨‍💻
+            </div>
+
+            <div class="event-content">
+
+                <h3>Coding Hackathon</h3>
+
+                <p>📅 5 November 2026</p>
+
+                <p>📍 Chennai</p>
+
+                <p>👥 150 Participants</p>
+
+                <button class="register-btn"
+                        onclick="selectEvent('Coding Hackathon')">
+                    Register
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="event-card"
+             data-name="Dance and Music Night"
+             data-category="Music">
+
+            <div class="event-image">
+                💃
+            </div>
+
+            <div class="event-content">
+
+                <h3>Dance & Music Night</h3>
+
+                <p>📅 10 November 2026</p>
+
+                <p>📍 Pondicherry</p>
+
+                <p>👥 400 Participants</p>
+
+                <button class="register-btn"
+                        onclick="selectEvent('Dance and Music Night')">
+                    Register
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Registration Form -->
+
+    <section class="registration" id="register">
+
+        <h2>📝 Event Registration</h2>
+
+        <form id="eventForm">
+
+            <div class="form-group">
+
+                <label>Full Name</label>
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter your name"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Email</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Phone Number</label>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="Enter 10-digit phone number"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Select Event</label>
+
+                <select id="event">
+
+                    <option value="">
+                        -- Select Event --
+                    </option>
+
+                    <option>
+                        AI Technology Conference
+                    </option>
+
+                    <option>
+                        College Music Festival
+                    </option>
+
+                    <option>
+                        Inter College Sports Meet
+                    </option>
+
+                    <option>
+                        Web Development Workshop
+                    </option>
+
+                    <option>
+                        Coding Hackathon
+                    </option>
+
+                    <option>
+                        Dance and Music Night
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <button class="submit-btn" type="submit">
+                Register for Event
+            </button>
+
+        </form>
+
+        <div id="message"></div>
+
+    </section>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            © 2026 EventHub | Event Management System
+        </p>
+
+    </footer>
+
+
+    <script>
+
+        // Search and Category Filter
+
+        function filterEvents() {
+
+            let search =
+                document.getElementById("search")
+                .value
+                .toLowerCase();
+
+            let category =
+                document.getElementById("category")
+                .value;
+
+            let cards =
+                document.querySelectorAll(".event-card");
+
+            cards.forEach(function(card) {
+
+                let name =
+                    card.getAttribute("data-name")
+                    .toLowerCase();
+
+                let cardCategory =
+                    card.getAttribute("data-category");
+
+                let searchMatch =
+                    name.includes(search);
+
+                let categoryMatch =
+                    category === "all" ||
+                    category === cardCategory;
+
+                if (searchMatch && categoryMatch) {
+
+                    card.style.display = "block";
+
+                } else {
+
+                    card.style.display = "none";
+
+                }
+
+            });
+
+        }
+
+
+        // Select Event
+
+        function selectEvent(eventName) {
+
+            document.getElementById("event").value =
+                eventName;
+
+            document.getElementById("register")
+                .scrollIntoView({
+                    behavior: "smooth"
+                });
+
+        }
+
+
+        // Registration Form
+
+        document.getElementById("eventForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                let name =
+                    document.getElementById("name")
+                    .value.trim();
+
+                let email =
+                    document.getElementById("email")
+                    .value.trim();
+
+                let phone =
+                    document.getElementById("phone")
+                    .value.trim();
+
+                let selectedEvent =
+                    document.getElementById("event")
+                    .value;
+
+                let message =
+                    document.getElementById("message");
+
+
+                // Empty field validation
+
+                if (
+                    name === "" ||
+                    email === "" ||
+                    phone === "" ||
+                    selectedEvent === ""
+                ) {
+
+                    message.textContent =
+                        "⚠️ Please fill in all fields.";
+
+                    message.className = "error";
+
+                    return;
+                }
+
+
+                // Phone validation
+
+                if (
+                    phone.length !== 10 ||
+                    isNaN(phone)
+                ) {
+
+                    message.textContent =
+                        "⚠️ Please enter a valid 10-digit phone number.";
+
+                    message.className = "error";
+
+                    return;
+                }
+
+
+                // Success message
+
+                message.textContent =
+                    "✅ Registration successful! " +
+                    name +
+                    ", you have registered for " +
+                    selectedEvent +
+                    ".";
+
+                message.className = "success";
+
+
+                // Clear form
+
+                document.getElementById("eventForm").reset();
+
+            });
+
+    </script>
+
+</body>
+</html>
